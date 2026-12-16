@@ -13,7 +13,8 @@
   "pi": {
     "skills": [
       "./skills/clarity",
-      "./skills/prompt-optimizer"
+      "./skills/prompt-optimizer",
+      "./skills/teachme"
     ],
     "extensions": [
       "./extensions/session-rules.ts"

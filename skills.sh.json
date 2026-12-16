@@ -10,6 +10,11 @@
       "title": "Prompting",
       "description": "Turning rough prompts and task descriptions into finished prompts, and sharpening requests before acting on them.",
       "skills": ["prompt-optimizer"]
+    },
+    {
+      "title": "Learning",
+      "description": "Learning a topic to real command by answering questions, with a progress map and practice on real code.",
+      "skills": ["teachme"]
     }
   ]
 }

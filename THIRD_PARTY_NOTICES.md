@@ -49,6 +49,16 @@ is credited as the source of adapted ideas.
   in `skills/prompt-optimizer/`. The text is rewritten and shortened. The always-on mode, the
   toggle, and the subagent brief guidance are additions.
 
+## socratic-tutor
+
+- Source: <https://github.com/janestreet/agent_skills/tree/master/socratic-tutor>
+- Copyright (c) 2026 Jane Street Group, LLC
+- License: MIT
+- Used for: the session structure, the levels 0 to 5, the teaching loop, the evaluation rules,
+  and the save and resume commands in `skills/teachme/`. The text is rewritten and shortened.
+  The name, the language and tone rules, the arguments, the table map, the YAML state block, and
+  the practice on the user's own code are changes.
+
 ## Ideas without copied text
 
 - The repo layout (several skills under `skills/`, shipped as one plugin) follows

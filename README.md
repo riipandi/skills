@@ -1,18 +1,19 @@
 # Riipandi Skills
 
-Agent skills for clearer prose and sharper prompts. One plugin for Claude Code, Codex, Cursor,
-and pi; plain `SKILL.md` folders for every other agent.
+Agent skills for clearer prose, sharper prompts, and learning by answering questions. One plugin
+for Claude Code, Codex, Cursor, and pi; plain `SKILL.md` folders for every other agent.
 
 | Skill | What it does | Always on |
 |---|---|---|
 | [clarity](skills/clarity/SKILL.md) | Drafts, rewrites, and reviews prose so it is specific, honest, and sounds like its author. Chat follows your language; files are written in English. | Language rules, through the hook |
 | [prompt-optimizer](skills/prompt-optimizer/SKILL.md) | Turns a rough prompt into a finished one, and sharpens each of your messages before the agent acts on it. | Yes, through the hook. Toggle with `on` and `off`. |
+| [teachme](skills/teachme/SKILL.md) | Teaches a topic by asking questions instead of lecturing, tracks your level per subskill, and sets exercises on real code. | No |
 
 ## Installation
 
-Installed as a plugin, the skills live under the `riipandi` namespace: `/riipandi:clarity` and
-`/riipandi:prompt-optimizer`. Installed with the Skills CLI or as `.skill` files, they are plain
-`/clarity` and `/prompt-optimizer`.
+Installed as a plugin, the skills live under the `riipandi` namespace: `/riipandi:clarity`,
+`/riipandi:prompt-optimizer`, and `/riipandi:teachme`. Installed with the Skills CLI or as
+`.skill` files, they are plain `/clarity`, `/prompt-optimizer`, and `/teachme`.
 
 ### Claude Code
 
@@ -50,13 +51,13 @@ npx skills add riipandi/skills --global --agent codex
 pi install git:github.com/riipandi/skills
 ```
 
-This installs both skills and the `extensions/session-rules.ts` extension. pi has no session
+This installs every skill and the `extensions/session-rules.ts` extension. pi has no session
 hook, so the extension adds the same rules to the system prompt and reads the same on/off state.
 
 ### Claude.ai and Claude Desktop
 
-Build the `.skill` files (see [Development](#development)) and upload `dist/clarity.skill` and
-`dist/prompt-optimizer.skill` as skills in Settings.
+Build the `.skill` files (see [Development](#development)) and upload `dist/clarity.skill`,
+`dist/prompt-optimizer.skill`, and `dist/teachme.skill` as skills in Settings.
 
 Claude.ai and Claude Desktop chat have no hooks, and a `.skill` file cannot carry one. To apply
 the always-on rules from the first message, paste the contents of
@@ -70,7 +71,7 @@ in Settings, or into a project's custom instructions.
 npx skills add riipandi/skills --global --agent '*'
 ```
 
-Add `--skill clarity` or `--skill prompt-optimizer` to install one skill. Omit `--global` to
+Add `--skill clarity`, `--skill prompt-optimizer`, or `--skill teachme` to install one skill. Omit `--global` to
 install in the current project only. For an agent the Skills CLI does not cover, copy the
 skill's folder from `skills/` into the agent's skill folder.
 
@@ -191,6 +192,33 @@ Give it anything else and it returns one finished prompt in a code block:
 The prompt never contains a placeholder such as `[paste code here]`. If it needs content you
 have not given, it tells the model to ask you for it.
 
+## Teach Me
+
+Adapted from the `socratic-tutor` skill in
+[janestreet/agent_skills](https://github.com/janestreet/agent_skills/tree/master/socratic-tutor).
+It teaches by asking: a short diagnostic places you, then it asks one question at a time and
+explains only what you cannot work out yourself. A level goes up only after two independent
+checks, and earlier subskills come back for review without warning.
+
+This version follows the rest of the repo. Chat follows your language and keeps technical terms
+in English, there is no praise or cheering, a guess about the subject is never stated as fact,
+and exercises run on real code, in your own project when the topic fits.
+
+```text
+/riipandi:teachme Rust ownership
+```
+
+| Argument | What happens |
+|---|---|
+| `<topic>` | Start a session |
+| `progress` | Show the progress map |
+| `harder`, `easier` | Change the difficulty |
+| `save` | Print a state block to paste into a new session |
+| `resume <state>` | Restore a saved block and continue |
+
+Say "just tell me" to get a direct answer to the current question. A one-off question such as
+"what is a closure" gets a plain answer, not a session.
+
 ## What is in the box
 
 ```text
@@ -204,6 +232,9 @@ skills/
   prompt-optimizer/
     SKILL.md                The prompt: arguments, toggle, always-on behavior, explicit use
     references/             principles.md and examples.md
+  teachme/
+    SKILL.md                The prompt: arguments, session start, teaching loop, evaluation
+    references/             progress.md: levels, progress map, state block
 hooks/
   hooks.json                SessionStart and UserPromptSubmit hooks for Claude Code and Codex
   hook.sh                   Prints the rules, rewrites messages, and handles the toggle

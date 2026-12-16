@@ -1,0 +1,4 @@
+interface:
+  display_name: "Teach Me"
+  short_description: "Learn a topic by answering questions"
+  default_prompt: "Use $teachme to teach me this topic properly, starting with a few questions to see what I already know."

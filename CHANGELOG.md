@@ -2,6 +2,13 @@
 
 Entries are headed by a local timestamp in `YYYYMMDD-HHMM` form, newest first.
 
+## 20261216-1806
+
+- Added the `teachme` skill, adapted from Jane Street's `socratic-tutor`: a diagnostic, a
+  progress map with levels 0 to 5, one question at a time, practice on real code, spaced review,
+  and save and resume. It follows the user's chat language and drops praise.
+- Plugin version 0.4.0.
+
 ## 20261125-0212
 
 - Prompt Optimizer 0.3.0: message rewriting is now opt-in. Turn it on with `rewrite on`. An

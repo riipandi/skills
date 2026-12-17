@@ -1,19 +1,22 @@
 # Riipandi Skills
 
-Agent skills for clearer prose, sharper prompts, and learning by answering questions. One plugin
-for Claude Code, Codex, Cursor, and pi; plain `SKILL.md` folders for every other agent.
+Agent skills for clearer prose, sharper prompts, learning by answering questions, and clean
+commits. One plugin for Claude Code, Codex, Cursor, and pi; plain `SKILL.md` folders for every
+other agent.
 
 | Skill | What it does | Always on |
 |---|---|---|
 | [clarity](skills/clarity/SKILL.md) | Drafts, rewrites, and reviews prose so it is specific, honest, and sounds like its author. Chat follows your language; files are written in English. | Language rules, through the hook |
 | [prompt-optimizer](skills/prompt-optimizer/SKILL.md) | Turns a rough prompt into a finished one, and sharpens each of your messages before the agent acts on it. | Yes, through the hook. Toggle with `on` and `off`. |
 | [teachme](skills/teachme/SKILL.md) | Teaches a topic by asking questions instead of lecturing, tracks your level per subskill, and sets exercises on real code. | No |
+| [commit](skills/commit/SKILL.md) | Stages explicit paths and makes one English Conventional Commit. Never pushes unless you pass `push`. | No |
 
 ## Installation
 
 Installed as a plugin, the skills live under the `riipandi` namespace: `/riipandi:clarity`,
-`/riipandi:prompt-optimizer`, and `/riipandi:teachme`. Installed with the Skills CLI or as
-`.skill` files, they are plain `/clarity`, `/prompt-optimizer`, and `/teachme`.
+`/riipandi:prompt-optimizer`, `/riipandi:teachme`, and `/riipandi:commit`. Installed with the
+Skills CLI or as `.skill` files, they are plain `/clarity`, `/prompt-optimizer`, `/teachme`, and
+`/commit`.
 
 ### Claude Code
 
@@ -57,7 +60,7 @@ hook, so the extension adds the same rules to the system prompt and reads the sa
 ### Claude.ai and Claude Desktop
 
 Build the `.skill` files (see [Development](#development)) and upload `dist/clarity.skill`,
-`dist/prompt-optimizer.skill`, and `dist/teachme.skill` as skills in Settings.
+`dist/prompt-optimizer.skill`, `dist/teachme.skill`, and `dist/commit.skill` as skills in Settings.
 
 Claude.ai and Claude Desktop chat have no hooks, and a `.skill` file cannot carry one. To apply
 the always-on rules from the first message, paste the contents of
@@ -71,9 +74,9 @@ in Settings, or into a project's custom instructions.
 npx skills add riipandi/skills --global --agent '*'
 ```
 
-Add `--skill clarity`, `--skill prompt-optimizer`, or `--skill teachme` to install one skill. Omit `--global` to
-install in the current project only. For an agent the Skills CLI does not cover, copy the
-skill's folder from `skills/` into the agent's skill folder.
+Add `--skill clarity`, `--skill prompt-optimizer`, `--skill teachme`, or `--skill commit` to
+install one skill. Omit `--global` to install in the current project only. For an agent the
+Skills CLI does not cover, copy the skill's folder from `skills/` into the agent's skill folder.
 
 These agents get the skills without a hook. To apply the always-on rules from the first message,
 copy the two files in `hooks/` named above into the agent's global instructions file.
@@ -219,6 +222,36 @@ and exercises run on real code, in your own project when the topic fits.
 Say "just tell me" to get a direct answer to the current question. A one-off question such as
 "what is a closure" gets a plain answer, not a session.
 
+## Commit
+
+Merges three commit skills from `awesome-copilot` and my own `commit-only` into one, and
+follows the Git rules in my project instructions instead of each skill's own defaults.
+
+- **One commit, English.** The message is a Conventional Commit in English whatever the chat
+  language. The subject is the default. A short body appears only when the diff cannot show why.
+- **Explicit paths.** It stages named paths and never runs `git add -A` or `git add .`. Paths you
+  give win, then whatever you already staged, then what the session touched. Unrelated changes
+  stay unstaged and are listed.
+- **Project first.** The types, scopes, branch naming, and push limits in a project's
+  `AGENTS.md` or `CONTRIBUTING.md` override the skill, and `git log` supplies the scopes.
+- **No push, no shortcuts.** It never pushes unless you pass `push`, never forces, and never
+  skips hooks. A failed hook is reported with its exact output.
+
+| Argument | What happens |
+|---|---|
+| none | Stage and commit |
+| `simple` | Subject line only, no body or story |
+| `message-only` | Print the message and the paths it covers, change nothing |
+| `push` | Commit, then push the current branch |
+| `<paths>` | Stage only these paths |
+
+```text
+/riipandi:commit
+/riipandi:commit simple
+/riipandi:commit message-only
+/riipandi:commit push src/auth.rs
+```
+
 ## What is in the box
 
 ```text
@@ -235,6 +268,9 @@ skills/
   teachme/
     SKILL.md                The prompt: arguments, session start, teaching loop, evaluation
     references/             progress.md: levels, progress map, state block
+  commit/
+    SKILL.md                The prompt: arguments, rules, workflow, report
+    references/             message.md: type, scope, subject, body, footer, examples
 hooks/
   hooks.json                SessionStart and UserPromptSubmit hooks for Claude Code and Codex
   hook.sh                   Prints the rules, rewrites messages, and handles the toggle

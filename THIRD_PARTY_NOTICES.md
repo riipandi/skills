@@ -59,6 +59,22 @@ is credited as the source of adapted ideas.
   The name, the language and tone rules, the arguments, the table map, the YAML state block, and
   the practice on the user's own code are changes.
 
+## commit-message-storyteller and conventional-commit
+
+- Source: <https://github.com/github/awesome-copilot/tree/main/skills/commit-message-storyteller>
+  and <https://github.com/github/awesome-copilot/tree/main/skills/conventional-commit>
+- Copyright GitHub, Inc.
+- License: MIT
+- Used for: the type table, the subject and body rules, and the examples in `skills/commit/`.
+  The text is rewritten and shortened. The XML message template and the "story" report are not
+  used.
+
+## commit-only
+
+- Source: the author's own skill, with no upstream repository.
+- Used for: the no-push rule, the single commit, and the lean subject-only default in
+  `skills/commit/`. The staging rule changed from `git add -A` to explicit paths.
+
 ## Ideas without copied text
 
 - The repo layout (several skills under `skills/`, shipped as one plugin) follows

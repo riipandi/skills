@@ -1,0 +1,4 @@
+interface:
+  display_name: "Commit"
+  short_description: "Commit the current work as one Conventional Commit"
+  default_prompt: "Use $commit to commit my current changes with a clear Conventional Commit message, and do not push."

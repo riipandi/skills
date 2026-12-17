@@ -10,7 +10,7 @@
     {
       "name": "riipandi",
       "source": "./",
-      "description": "Aris Ripandi's agent skills: Clarity for prose that is specific and honest, Prompt Optimizer for prompts that say what they mean, and Teach Me for learning a topic by answering questions.",
+      "description": "Aris Ripandi's agent skills: Clarity for prose that is specific and honest, Prompt Optimizer for prompts that say what they mean, Teach Me for learning a topic by answering questions, and Commit for one clean Conventional Commit.",
       "license": "MIT",
       "keywords": ["skills", "writing", "editing", "prose", "prompt-engineering", "indonesian"]
     }

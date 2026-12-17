@@ -2,6 +2,13 @@
 
 Entries are headed by a local timestamp in `YYYYMMDD-HHMM` form, newest first.
 
+## 20261217-1518
+
+- Added the `commit` skill, merging `commit-message-storyteller`, `conventional-commit`, and
+  `commit-only`: one English Conventional Commit, explicit paths, no push unless `push` is
+  given, and `message-only` to write the message without committing.
+- Plugin version 0.5.0.
+
 ## 20261216-1806
 
 - Added the `teachme` skill, adapted from Jane Street's `socratic-tutor`: a diagnostic, a

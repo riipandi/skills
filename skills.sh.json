@@ -15,6 +15,11 @@
       "title": "Learning",
       "description": "Learning a topic to real command by answering questions, with a progress map and practice on real code.",
       "skills": ["teachme"]
+    },
+    {
+      "title": "Git",
+      "description": "Committing the current work as one clean Conventional Commit, without pushing unless asked.",
+      "skills": ["commit"]
     }
   ]
 }

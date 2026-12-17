@@ -14,7 +14,8 @@
     "skills": [
       "./skills/clarity",
       "./skills/prompt-optimizer",
-      "./skills/teachme"
+      "./skills/teachme",
+      "./skills/commit"
     ],
     "extensions": [
       "./extensions/session-rules.ts"

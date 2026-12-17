@@ -252,6 +252,19 @@ follows the Git rules in my project instructions instead of each skill's own def
 /riipandi:commit push src/auth.rs
 ```
 
+### Committer agent
+
+A small agent for the commit chores, so the main thread does not spend its model on them.
+
+- **Claude Code.** `agents/committer.md` ships with the plugin and runs on `claude-haiku-5-5`.
+  It appears as `riipandi:committer`. Edit `model:` in that file to pin another model.
+- **Codex.** A plugin cannot ship agents, so copy `codex/agents/committer.toml` to
+  `~/.codex/agents/` (personal) or `.codex/agents/` (one project). It has no `model` line and
+  inherits the parent's model. Add `model = "<name>"` to pin one.
+
+It stages explicit paths, writes one English Conventional Commit, pushes only when the brief
+says so, and stops on a rejected hook instead of bypassing it.
+
 ## What is in the box
 
 ```text
@@ -271,6 +284,10 @@ skills/
   commit/
     SKILL.md                The prompt: arguments, rules, workflow, report
     references/             message.md: type, scope, subject, body, footer, examples
+agents/
+  committer.md              Claude Code subagent for commit chores, on Haiku
+codex/agents/
+  committer.toml            The same agent for Codex, copied by hand into .codex/agents/
 hooks/
   hooks.json                SessionStart and UserPromptSubmit hooks for Claude Code and Codex
   hook.sh                   Prints the rules, rewrites messages, and handles the toggle

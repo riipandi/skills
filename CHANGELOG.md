@@ -2,6 +2,12 @@
 
 Entries are headed by a local timestamp in `YYYYMMDD-HHMM` form, newest first.
 
+## 20261217-1524
+
+- Added the `committer` agent: `agents/committer.md` for Claude Code (Haiku) and
+  `codex/agents/committer.toml` for Codex, which users copy into `.codex/agents/`.
+- Plugin version 0.6.0.
+
 ## 20261217-1518
 
 - Added the `commit` skill, merging `commit-message-storyteller`, `conventional-commit`, and

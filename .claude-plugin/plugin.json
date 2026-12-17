@@ -1,7 +1,7 @@
 {
   "name": "riipandi",
   "description": "Aris Ripandi's agent skills: Clarity for prose that is specific and honest, Prompt Optimizer for prompts that say what they mean, Teach Me for learning a topic by answering questions, and Commit for one clean Conventional Commit.",
-  "version": "0.5.0",
+  "version": "0.6.0",
   "author": {
     "name": "Aris Ripandi",
     "url": "https://github.com/riipandi"

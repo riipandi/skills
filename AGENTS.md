@@ -24,6 +24,9 @@ This repo holds several agent skills written in Markdown and ships them as one p
   loads the `skills/` folder.
 - `package.json` makes the repo a pi package. Do not add a `version` field; pi installs from git.
 - `skills.sh.json` groups the skills for the Skills CLI.
+- `agents/committer.md` is the Claude Code subagent the plugin ships; its `model:` line pins the
+  model. `codex/agents/committer.toml` is the same agent for Codex, which cannot load agents from
+  a plugin, so users copy it by hand. Keep the two bodies identical.
 - `hooks/hooks.json` wires `hooks/hook.sh` to `SessionStart` and `UserPromptSubmit` for Claude
   Code and Codex. `hook.sh` prints `hooks/clarity-language-rules.md` and, unless the prompt
   optimizer is off, `hooks/prompt-optimizer-rules.md`. It also handles
